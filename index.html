@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Kjuti ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:#0b132b;
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+/* background languages /
+
+body::before{
+content:"I love you Te amo Ti amo Je t'aime Ich liebe dich Wo ai ni Aishiteru Ya tebya lyublyu Kocham cie Volim te Mahal kita Te iubesc Jeg elsker dig Szeretlek Seni seviyorum Eu te amo";
+position:fixed;
+top:-50%;
+left:-50%;
+width:200%;
+height:200%;
+font-size:40px;
+color:rgba(255,255,255,0.03);
+transform:rotate(-25deg);
+line-height:80px;
+pointer-events:none;
+}
+
+h1{
+margin-top:20px;
+}
+
+#hud{
+font-size:20px;
+margin-top:10px;
+}
+
+/ messages panel /
+
+#messages{
+position:fixed;
+right:10px;
+top:100px;
+width:260px;
+background:#1b263b;
+padding:15px;
+border-radius:12px;
+max-height:70vh;
+overflow:auto;
+text-align:left;
+}
+
+#messages h3{
+margin-top:0;
+}
+
+.message{
+margin-bottom:10px;
+font-size:14px;
+}
+
+/ hearts /
+
+.heart{
+position:absolute;
+font-size:40px;
+cursor:pointer;
+transition:transform .3s;
+}
+
+.heart:hover{
+transform:scale(1.2);
+}
+
+/ sparkles /
+
+.sparkle{
+position:absolute;
+font-size:16px;
+animation:spark 0.8s forwards;
+}
+
+@keyframes spark{
+0%{opacity:1; transform:scale(1);}
+100%{opacity:0; transform:translateY(-40px) scale(0.3);}
+}
+
+/ letter */
+
+#letter{
+display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:#432818;
+padding:40px;
+border-radius:15px;
+width:420px;
+line-height:1.6;
+}
+
+button{
+padding:10px 18px;
+border:none;
+background:#0b132b;
+color:white;
+border-radius:8px;
+cursor:pointer;
+margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>❤️ Kjuti ❤️</h1>
+
+<div id="hud">
+Hearts: <span id="score">0</span>/15 |
+Time: <span id="time">60</span>s
+</div>
+
+<!-- music -->
+
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/9LSyWM2CL-U?autoplay=1&loop=1&playlist=9LSyWM2CL-U"
+allow="autoplay">
+</iframe>
+
+<div id="messages">
+<h3>Messages 💌</h3>
+<div id="messageList"></div>
+</div>
+
+<div id="letter">
+
+<h2>Happy 1 Month Kjuti ❤️</h2>
+
+<p>
+Kjuti,<br><br>
+
+I loved you from the very first day I met you and that never really changed.
+
+Even though we've had our ups and downs and time apart, finding our way
+back to each other means so much to me. This past month together again
+has reminded me how special you are to me.
+
+You're always there when I need someone. When I'm bored, when I want to
+talk, or when I just need someone to listen — you're always there and
+that means more to me than you probably realize.
+
+Time honestly flies when I'm talking with you. Your pickup lines,
+our inside jokes, and the way we can talk about anything always
+make me smile.
+
+I know so much about you and I love learning even more about you
+every day. You're really smart, doing amazing in school, and I
+admire how motivated you are and how you keep working on yourself.
+
+I trust you so much and you make me feel really special.
+
+I love your hazel eyes, how handsome and cute you are,
+and honestly just everything about you.
+
+You mean so much to me and I can't wait to see what
+the future holds for us.
+
+Happy one month again, Kjuti.  
+I really love you. ❤️
+</p>
+
+</div>
+
+<div id="restart" style="display:none; position:fixed; bottom:30px; left:50%; transform:translateX(-50%);">
+<button onclick="location.reload()">Restart Game</button>
+</div>
+
+<script>
+
+const messages = [
+
+"I loved you from day one ❤️",
+"It's been 7 months of knowing you and I still choose you",
+"You are so cute when you talk about things you love",
+"I love how motivated you are",
+"You always know what you want",
+"Your pickup lines always make me laugh",
+"You are so caring",
+"You are really thoughtful",
+"You are honestly so handsome",
+"I love when you explain things passionately",
+"You make my days better",
+"I love how smart you are",
+"You are my favourite person",
+"I'm really lucky I met you",
+
+"Kjuti, you mean so much to me. You're always there when I need someone — when I'm bored, when I want to talk, when I just need someone to listen. Time goes so much faster when I'm talking with you. I love our inside jokes and your funny pickup lines. You're so smart, motivated, and doing amazing in school. I admire how you keep working on yourself. I trust you so much and I feel really lucky to have you. I love your hazel eyes and how handsome and cute you are. I can't wait to see what the future holds for us. I just really love you ❤️"
+
+];
+
+let score = 0;
+let time = 60;
+let gameOver = false;
+
+const hearts = [];
+
+function spawnHearts(){
+
+for(let i=0;i<15;i++){
+
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+
+heart.x=Math.random()*window.innerWidth;
+heart.y=Math.random()*window.innerHeight;
+
+heart.dx=(Math.random()-0.5)0.8;
+heart.dy=(Math.random()-0.5)0.8;
+
+heart.style.left=heart.x+"px";
+heart.style.top=heart.y+"px";
+
+heart.onclick=(e)=>{
+
+if(gameOver) return;
+
+createSparkles(e.clientX,e.clientY);
+
+let msg=document.createElement("div");
+msg.className="message";
+msg.innerText="❤️ "+messages[i];
+
+document.getElementById("messageList").appendChild(msg);
+
+heart.remove();
+
+score++;
+document.getElementById("score").innerText=score;
+
+if(score===15){
+
+gameOver=true;
+clearInterval(timer);
+
+setTimeout(()=>{
+document.getElementById("letter").style.display="block";
+},700);
+
+}
+
+};
+
+document.body.appendChild(heart);
+hearts.push(heart);
+
+}
+
+}
+
+function moveHearts(){
+
+hearts.forEach(h=>{
+
+h.x+=h.dx;
+h.y+=h.dy;
+
+if(h.x<0||h.x>window.innerWidth) h.dx=-1;
+if(h.y<0||h.y>window.innerHeight) h.dy=-1;
+
+h.style.left=h.x+"px";
+h.style.top=h.y+"px";
+
+});
+
+requestAnimationFrame(moveHearts);
+
+}
+
+function createSparkles(x,y){
+
+for(let i=0;i<10;i++){
+
+let s=document.createElement("div");
+s.className="sparkle";
+s.innerHTML="✨";
+
+s.style.left=x+(Math.random()*40-20)+"px";
+s.style.top=y+(Math.random()*40-20)+"px";
+
+document.body.appendChild(s);
+
+setTimeout(()=>s.remove(),800);
+
+}
+
+}
+
+const timer=setInterval(()=>{
+
+if(gameOver) return;
+
+time--;
+document.getElementById("time").innerText=time;
+
+if(time<=0){
+
+gameOver=true;
+document.getElementById("restart").style.display="block";
+
+}
+
+},1000);
+
+spawnHearts();
+moveHearts();
+
+</script>
+
+</body>
+</html>
